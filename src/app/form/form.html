@@ -1,6 +1,11 @@
 <form (submit)="send($event)" class="max-w-md mx-auto mt-10 p-8 bg-white rounded-lg shadow-lg space-y-6 border border-gray-300">
   <div class="flex flex-col gap-1">
-    <label for="lastname" class="text-sm font-medium text-gray-700">Nom<span class="text-red-600 pl-1">*</span></label>
+    <label for="lastname" class="text-sm font-medium text-gray-700">
+      Nom
+      @if(form.lastName().required()) {
+        <span class="text-red-600 pl-1">*</span>
+      }
+    </label>
     <input [formField]="form.lastName" type="text" id="lastname" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
     @if(form.lastName().invalid() && form.lastName().touched()) {
       @for(error of form.lastName().errors(); track error.kind) {
@@ -13,7 +18,12 @@
     <input [formField]="form.firstName" type="text" id="firstname" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
   </div>
   <div class="flex flex-col gap-1">
-    <label for="email" class="text-sm font-medium text-gray-700">Email<span class="text-red-600 pl-1">*</span></label>
+    <label for="email" class="text-sm font-medium text-gray-700">
+      Email
+      @if(form.email().required()) {
+        <span class="text-red-600 pl-1">*</span>
+      }
+    </label>
     <input [formField]="form.email" type="email" id="email" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
     @if(form.email().invalid() && form.email().touched()) {
       @for(error of form.email().errors(); track error.kind) {
@@ -22,7 +32,12 @@
     }
   </div>
   <div class="flex flex-col gap-1">
-    <label for="phone" class="text-sm font-medium text-gray-700">Téléphone<span class="text-red-600 pl-1">*</span></label>
+    <label for="phone" class="text-sm font-medium text-gray-700">
+      Téléphone
+      @if(form.phone().required()) {
+        <span class="text-red-600 pl-1">*</span>
+      }
+    </label>
     <input [formField]="form.phone" type="tel" id="phone" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
     @if(form.phone().invalid() && form.phone().touched()) {
       @for(error of form.phone().errors(); track error.kind) {

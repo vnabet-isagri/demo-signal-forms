@@ -1,5 +1,5 @@
 import {Component, signal} from '@angular/core';
-import {email, Field, form, max, min, minLength, required, schema} from '@angular/forms/signals';
+import {email, form, max, min, minLength, required, schema, FormField} from '@angular/forms/signals';
 
 interface IForm {
   lastName: string;
@@ -10,7 +10,7 @@ interface IForm {
 
 @Component({
   selector: 'app-form',
-  imports: [Field],
+  imports: [FormField],
   templateUrl: './form.html',
   styleUrl: './form.css',
 })

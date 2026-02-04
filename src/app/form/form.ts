@@ -6,6 +6,7 @@ interface IForm {
   firstName: string;
   email: string;
   birthYear: number;
+  phone: string;
 }
 
 @Component({
@@ -20,11 +21,14 @@ export class Form {
     lastName: '',
     firstName: '',
     email: '',
+    phone: '',
     birthYear: NaN,
   })
 
   #formSchema = schema<IForm>((root) => {
     required(root.email, { message: 'Email is required' });
+    required(root.phone, { message: 'Phone number is required' });
+    minLength(root.phone, 10, { message: 'Phone number must be at least 10 characters long' });
     email(root.email, { message: 'Email is not valid' });
     minLength(root.email, 6, { message: 'Email must be at least 6 characters long' });
     required(root.lastName, { message: 'Last name is required' });

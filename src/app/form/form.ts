@@ -7,6 +7,8 @@ interface IForm {
   email: string;
   birthYear: number;
   phone: string;
+  viaEmail: boolean;
+  viaPhone: boolean;
 }
 
 @Component({
@@ -23,6 +25,8 @@ export class Form {
     email: '',
     phone: '',
     birthYear: NaN,
+    viaEmail: false,
+    viaPhone: false,
   })
 
   #formSchema = schema<IForm>((root) => {

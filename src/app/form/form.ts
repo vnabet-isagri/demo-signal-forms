@@ -1,5 +1,16 @@
 import {Component, signal} from '@angular/core';
-import {email, form, max, min, minLength, required, schema, FormField} from '@angular/forms/signals';
+import {
+  email,
+  form,
+  max,
+  min,
+  minLength,
+  required,
+  schema,
+  FormField,
+  applyWhen,
+  pattern
+} from '@angular/forms/signals';
 
 interface IForm {
   lastName: string;
@@ -30,9 +41,17 @@ export class Form {
   })
 
   #formSchema = schema<IForm>((root) => {
-    required(root.email, { message: 'Email is required' });
-    required(root.phone, { message: 'Phone number is required' });
-    minLength(root.phone, 10, { message: 'Phone number must be at least 10 characters long' });
+    required(root.email, { message: 'Email is required', when: ({valueOf}) => valueOf(root.viaEmail) });
+    applyWhen(
+      root.phone,
+      ({valueOf}) => valueOf(root.viaPhone),
+      (phonePath) => {
+        required(phonePath, { message: 'Phone number is required' });
+        pattern(phonePath, /^(?:0[1-9]\d{8}|(?:\+33|0)[6-7]\d{8})$/, {
+          message: 'The phone number must be a valid French phone number (ex: 0612345678 or +33612345678).'
+        });
+      }
+    );
     email(root.email, { message: 'Email is not valid' });
     minLength(root.email, 6, { message: 'Email must be at least 6 characters long' });
     required(root.lastName, { message: 'Last name is required' });

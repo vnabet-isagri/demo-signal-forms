@@ -9,7 +9,7 @@ import {
   schema,
   FormField,
   applyWhen,
-  pattern
+  pattern, validate
 } from '@angular/forms/signals';
 
 interface IForm {
@@ -20,6 +20,8 @@ interface IForm {
   phone: string;
   viaEmail: boolean;
   viaPhone: boolean;
+  password: string;
+  confirmPassword: string;
 }
 
 @Component({
@@ -38,6 +40,8 @@ export class Form {
     birthYear: NaN,
     viaEmail: false,
     viaPhone: false,
+    password: '',
+    confirmPassword: ''
   })
 
   #formSchema = schema<IForm>((root) => {
@@ -59,6 +63,19 @@ export class Form {
     const date = new Date();
     min(root.birthYear, date.getFullYear() - 100, { message: 'Birth year is not valid' });
     max(root.birthYear, date.getFullYear(), { message: 'Birth year is not valid' });
+
+
+    validate(root.password, (ctx) => {
+      const password = ctx.value();
+      const confirmPassword = ctx.valueOf(root.confirmPassword);
+      if(confirmPassword === password) return null;
+      return {
+        message: 'Password and confirmation do not match',
+        kind: 'password-match'
+      }
+      // RQ SUR validateTree(rootPath, ctx =>)
+    })
+
   })
 
   protected form = form(this.#formModel, this.#formSchema);

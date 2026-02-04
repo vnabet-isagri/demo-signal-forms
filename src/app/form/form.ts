@@ -1,4 +1,4 @@
-import {Component, effect, signal} from '@angular/core';
+import {Component, signal} from '@angular/core';
 import {email, Field, form, max, min, minLength, required, schema} from '@angular/forms/signals';
 
 interface IForm {

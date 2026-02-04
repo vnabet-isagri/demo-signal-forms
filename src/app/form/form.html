@@ -1,0 +1,35 @@
+<form (submit)="send($event)" class="max-w-md mx-auto mt-10 p-8 bg-white rounded-lg shadow-lg space-y-6 border border-gray-300">
+  <div class="flex flex-col gap-1">
+    <label for="lastname" class="text-sm font-medium text-gray-700">Nom</label>
+    <input [field]="form.lastName" type="text" id="lastname" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+    @if(form.lastName().invalid() && form.lastName().touched()) {
+      @for(error of form.lastName().errors(); track error.kind) {
+        <span class="text-sm text-red-600">{{error.message}}</span>
+      }
+    }
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="firstname" class="text-sm font-medium text-gray-700">Prénom</label>
+    <input [field]="form.firstName" type="text" id="firstname" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="email" class="text-sm font-medium text-gray-700">Email</label>
+    <input [field]="form.email" type="email" id="email" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+    @if(form.email().invalid() && form.email().touched()) {
+      @for(error of form.email().errors(); track error.kind) {
+        <span class="text-sm text-red-600">{{error.message}}</span>
+      }
+    }
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="birthyear" class="text-sm font-medium text-gray-700">Année de naissance</label>
+    <input [field]="form.birthYear" type="number" id="birthyear" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+    @if(form.birthYear().invalid() && form.birthYear().touched()) {
+      @for(error of form.birthYear().errors(); track error.kind) {
+        <span class="text-sm text-red-600">{{error.message}}</span>
+      }
+    }
+  </div>
+  <button [disabled]="form().invalid()" type="submit" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition disabled:bg-gray-400">Envoyer</button>
+
+</form>

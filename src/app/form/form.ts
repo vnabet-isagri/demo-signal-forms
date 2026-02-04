@@ -1,0 +1,51 @@
+import {Component, effect, signal} from '@angular/core';
+import {email, Field, form, max, min, minLength, required, schema} from '@angular/forms/signals';
+
+interface IForm {
+  lastName: string;
+  firstName: string;
+  email: string;
+  birthYear: number;
+}
+
+@Component({
+  selector: 'app-form',
+  imports: [Field],
+  templateUrl: './form.html',
+  styleUrl: './form.css',
+})
+export class Form {
+
+  #formModel = signal<IForm>({
+    lastName: '',
+    firstName: '',
+    email: '',
+    birthYear: NaN,
+  })
+
+  #formSchema = schema<IForm>((root) => {
+    required(root.email, { message: 'Email is required' });
+    email(root.email, { message: 'Email is not valid' });
+    minLength(root.email, 6, { message: 'Email must be at least 6 characters long' });
+    required(root.lastName, { message: 'Last name is required' });
+
+    const date = new Date();
+    min(root.birthYear, date.getFullYear() - 100, { message: 'Birth year is not valid' });
+    max(root.birthYear, date.getFullYear(), { message: 'Birth year is not valid' });
+  })
+
+  protected form = form(this.#formModel, this.#formSchema);
+
+  constructor() {
+    /*effect(() => {
+      console.log('Form value changed:', this.form().valid());
+    });*/
+
+  }
+
+
+  protected send(event:Event) {
+    event.preventDefault();
+    console.log('Form value changed:', this.form().value());
+  }
+}

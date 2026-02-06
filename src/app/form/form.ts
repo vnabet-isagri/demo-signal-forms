@@ -36,13 +36,6 @@ export class Form {
 
   protected form = form(this.#formModel, this.#formSchema);
 
-  constructor() {
-    /*effect(() => {
-      console.log('Form value changed:', this.form().valid());
-    });*/
-
-  }
-
 
   protected send(event:Event) {
     event.preventDefault();
